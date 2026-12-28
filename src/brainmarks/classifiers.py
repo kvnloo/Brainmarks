@@ -57,6 +57,8 @@ class LinearClassifier(nn.Module):
         assert x.ndim in {2, 3}, "linear classifier only accepts 2D or 3D inputs"
         if x.ndim == 3:
             x = x.mean(dim=1)
+        if self.norm is not None:
+            x = self.norm(x)
         x = self.linear(x)
         return x
 
